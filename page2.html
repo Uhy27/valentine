@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Chúc Mừng Chúng Ta 💕</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    background: radial-gradient(circle at top, #ff9a9e, #5a1e1e 60%);
+}
+
+/* trái tim rơi */
+.heart{
+    position:fixed;
+    top:-20px;
+    font-size:20px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform: translateY(110vh);
+        opacity:0;
+    }
+}
+
+canvas{
+    display:block;
+}
+</style>
+</head>
+<body>
+
+<canvas id="canvas"></canvas>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+let text = "ANH YEU EM THAT NHIEU\nCHUC EM VALENTINE VUI VE 💕";
+
+/* ---------------- PIXEL TEXT ---------------- */
+
+const textCanvas = document.createElement("canvas");
+const textCtx = textCanvas.getContext("2d");
+
+textCanvas.width = canvas.width;
+textCanvas.height = canvas.height;
+
+textCtx.fillStyle = "white";
+textCtx.font = "bold 80px Arial";
+textCtx.textAlign = "center";
+
+let lines = text.split("\n");
+lines.forEach((line, index)=>{
+    textCtx.fillText(line, canvas.width/2, canvas.height/2 + index*100);
+});
+
+let imageData = textCtx.getImageData(0,0,canvas.width,canvas.height);
+let data = imageData.data;
+
+for(let y=0;y<canvas.height;y+=6){
+    for(let x=0;x<canvas.width;x+=6){
+        let index = (y * canvas.width + x) * 4;
+        if(data[index+3] > 128){
+            particles.push({
+                x: Math.random()*canvas.width,
+                y: Math.random()*canvas.height,
+                targetX: x,
+                targetY: y,
+                size: 4
+            });
+        }
+    }
+}
+
+function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    /* đốm sáng nền */
+    for(let i=0;i<30;i++){
+        ctx.beginPath();
+        ctx.arc(
+            Math.random()*canvas.width,
+            Math.random()*canvas.height,
+            Math.random()*2,
+            0,
+            Math.PI*2
+        );
+        ctx.fillStyle="rgba(255,192,203,0.3)";
+        ctx.fill();
+    }
+
+    particles.forEach(p=>{
+        p.x += (p.targetX - p.x)*0.05;
+        p.y += (p.targetY - p.y)*0.05;
+
+        ctx.fillStyle = "pink";
+        ctx.fillRect(p.x, p.y, p.size, p.size);
+    });
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+
+/* ---------------- TRÁI TIM RƠI ---------------- */
+
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.animationDuration = (3 + Math.random()*3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },6000);
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>

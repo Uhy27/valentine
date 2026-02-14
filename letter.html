@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Gửi Em 💌</title>
+
+<!-- Font viết tay đẹp -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="floating-bg">
+    <div class="float-item">💌</div>
+    <div class="float-item">💖</div>
+    <div class="float-item">💌</div>
+    <div class="float-item">💕</div>
+    <div class="float-item">💌</div>
+    <div class="float-item">💗</div>
+    <div class="float-item">💌</div>
+    <div class="float-item">❤️</div>
+</div>
+
+
+<audio id="bgMusic" loop>
+    <source src="This Is What Falling In Love Feels Like.mp3" type="audio/mpeg">
+</audio>
+
+<div class="envelope" onclick="openLetter()">💌</div>
+<div class="letter">
+    <div class="love-border">
+        <span>💖</span>
+    </div>
+
+    <div class="paper">
+        <p id="text"></p>
+        <button onclick="goNext()">Tiếp tục 💕</button>
+    </div>
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>

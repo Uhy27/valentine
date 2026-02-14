@@ -1,0 +1,143 @@
+body{
+    margin:0;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    flex-direction:column;
+    overflow:hidden;
+}
+
+/* phong bì */
+.envelope{
+    font-size:90px;
+    cursor:pointer;
+    transition:0.5s;
+}
+
+.envelope:hover{
+    transform:scale(1.2);
+}
+
+/* khung thư */
+.letter{
+    display:none;
+}
+
+.paper{
+    width:420px;
+    height:420px;
+    background:#fffdf7; /* màu giấy */
+    padding:40px;
+    border-radius:8px;
+    box-shadow:0 25px 60px rgba(0,0,0,0.25);
+    border:1px solid #f0e6d6;
+    overflow-y:auto;
+}
+
+/* chữ thư */
+#text{
+    font-family: 'Dancing Script', cursive;
+    font-size:20px;
+    line-height:1.8;
+    color:#5a3e36;
+    white-space:pre-line;
+}
+
+/* nút */
+button{
+    margin-top:20px;
+    padding:8px 20px;
+    border:none;
+    background:#ff4e50;
+    color:white;
+    border-radius:20px;
+    cursor:pointer;
+    font-size:14px;
+}
+/* ICON RƠI */
+.falling {
+    position: fixed;
+    top: -50px;
+    font-size: 24px;
+    animation: fall linear forwards;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+/* Khung thư bọc lại */
+.letter {
+    position: relative;
+}
+
+/* Viền tình yêu */
+.love-border {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    pointer-events: none;
+}
+
+.love-border span {
+    position: absolute;
+    font-size: 18px;
+    animation: moveBorder 6s linear infinite;
+}
+
+/* Chạy quanh khung */
+@keyframes moveBorder {
+    0%   { top:0; left:0; }
+    25%  { top:0; left:100%; transform: translateX(-100%); }
+    50%  { top:100%; left:100%; transform: translate(-100%, -100%); }
+    75%  { top:100%; left:0; transform: translateY(-100%); }
+    100% { top:0; left:0; }
+}
+/* NỀN FLOAT */
+.floating-bg{
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:0;
+}
+
+.float-item{
+    position:absolute;
+    bottom:-60px;
+    font-size:40px;
+    opacity:0.6;
+    animation: floatUp linear infinite;
+}
+
+/* vị trí + tốc độ khác nhau */
+.float-item:nth-child(1){ left:5%; animation-duration:12s; }
+.float-item:nth-child(2){ left:15%; animation-duration:9s; }
+.float-item:nth-child(3){ left:30%; animation-duration:14s; }
+.float-item:nth-child(4){ left:45%; animation-duration:10s; }
+.float-item:nth-child(5){ left:60%; animation-duration:13s; }
+.float-item:nth-child(6){ left:75%; animation-duration:11s; }
+.float-item:nth-child(7){ left:85%; animation-duration:15s; }
+.float-item:nth-child(8){ left:95%; animation-duration:12s; }
+
+/* bay lên */
+@keyframes floatUp{
+    0%{
+        transform: translateY(0) scale(1) rotate(0deg);
+        opacity:0.6;
+    }
+    100%{
+        transform: translateY(-120vh) scale(1.2) rotate(20deg);
+        opacity:0;
+    }
+}
